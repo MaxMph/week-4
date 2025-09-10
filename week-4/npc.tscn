@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dbthrehtntr8g"]
+[gd_scene load_steps=9 format=3 uid="uid://dbthrehtntr8g"]
 
 [ext_resource type="Texture2D" uid="uid://c2gjssoe5gj66" path="res://player temp.png" id="1_ideak"]
 [ext_resource type="Script" uid="uid://c3ox2r32qh02a" path="res://npc.gd" id="1_xxcha"]
@@ -16,6 +16,10 @@ height = 56.0
 default_font = ExtResource("3_kh24r")
 default_font_size = 7
 LineEdit/fonts/font = ExtResource("3_kh24r")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ul7y6"]
+font = ExtResource("3_kh24r")
+font_size = 7
 
 [node name="npc" type="CharacterBody2D"]
 collision_layer = 2
@@ -40,6 +44,7 @@ wait_time = 2.0
 one_shot = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="Button" type="Button" parent="CanvasLayer"]
 z_index = -1
@@ -90,6 +95,11 @@ unique_name_in_owner = true
 layout_mode = 2
 theme = SubResource("Theme_ul7y6")
 rounded = true
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = " Paint: 5"
+label_settings = SubResource("LabelSettings_ul7y6")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
 visible = false

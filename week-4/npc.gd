@@ -4,7 +4,7 @@ extends CharacterBody2D
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
-var paint = 0
+var paint: int = 0
 
 var working = false
 
@@ -60,18 +60,20 @@ func _on_timer_timeout() -> void:
 	add_child(new_art)
 	print("ended")
 	match art_type:
-		art_types.tag: Global.rep += 1
-		art_types.throwie: Global.rep += 10
-		art_types.piece: Global.rep += 100
+		art_types.tag: Global.rep += 10
+		art_types.throwie: Global.rep += 100
+		art_types.piece: Global.rep += 1000
 	
 		#$Timer.start()
+	$CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Label.text = " Paint: " + str(paint)
 
 
 func _on_give_paint_pressed() -> void:
-	if Global.paint_cans > %paintSpinBox.value:
+	if Global.paint_cans >= %paintSpinBox.value:
 		Global.paint_cans -= %paintSpinBox.value
 		paint += %paintSpinBox.value
 		%paintSpinBox.value = 0
+		$CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Label.text = " Paint: " + str(paint)
 
 
 func _on_button_pressed() -> void:

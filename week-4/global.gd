@@ -3,7 +3,7 @@ extends Node
 var rep = 0
 var goal_rep = 10000
 
-var paint_cans = 10
+var paint_cans: int = 10
 
 var in_menu = false
 

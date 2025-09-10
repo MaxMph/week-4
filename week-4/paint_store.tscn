@@ -1,0 +1,96 @@
+[gd_scene load_steps=7 format=3 uid="uid://bvvjdmvb1egma"]
+
+[ext_resource type="Texture2D" uid="uid://u10ibinmoh3i" path="res://paint store.png" id="1_jucyw"]
+[ext_resource type="Script" uid="uid://c74bxptc4p5yo" path="res://static_body_2d.gd" id="2_5yqeu"]
+[ext_resource type="FontFile" uid="uid://cnxk0a0ywtnux" path="res://zx-spectrum.ttf" id="3_ab072"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5yqeu"]
+size = Vector2(42, 66)
+
+[sub_resource type="Theme" id="Theme_x5r5b"]
+default_font = ExtResource("3_ab072")
+default_font_size = 7
+LineEdit/fonts/font = ExtResource("3_ab072")
+
+[sub_resource type="LabelSettings" id="LabelSettings_8eple"]
+font = ExtResource("3_ab072")
+font_size = 7
+
+[node name="paint store" type="Node2D"]
+
+[node name="PaintStore" type="Sprite2D" parent="."]
+z_index = -1
+texture = ExtResource("1_jucyw")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("2_5yqeu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 24)
+shape = SubResource("RectangleShape2D_5yqeu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+z_index = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="buy paint" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_ab072")
+theme_override_font_sizes/font_size = 7
+text = "Buy Paint"
+
+[node name="paintSpinBox" type="SpinBox" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_x5r5b")
+max_value = 10000.0
+value = 1.0
+rounded = true
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "(rep cost: 0)"
+label_settings = SubResource("LabelSettings_8eple")
+
+[connection signal="pressed" from="CanvasLayer/Button" to="StaticBody2D" method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/buy paint" to="StaticBody2D" method="_on_buy_paint_pressed"]
+[connection signal="value_changed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/paintSpinBox" to="StaticBody2D" method="_on_paint_spin_box_value_changed"]
